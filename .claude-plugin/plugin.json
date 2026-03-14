@@ -1,0 +1,12 @@
+{
+  "name": "ios-feedback-button",
+  "version": "1.0.0",
+  "description": "Add an in-app feedback button to iOS apps that automatically creates GitHub issues — full stack from SwiftUI FAB to backend API to GitHub Issues API",
+  "author": {
+    "name": "alpharigel",
+    "url": "https://github.com/alpharigel"
+  },
+  "repository": "https://github.com/alpharigel/ios-feedback-skill",
+  "license": "MIT",
+  "keywords": ["ios", "feedback", "github-issues", "swiftui", "fastapi", "python", "in-app-feedback"]
+}
