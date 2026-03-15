@@ -1,78 +1,55 @@
 ---
 name: ios-feedback-button
 description: Add a feedback button to an iOS app that creates GitHub issues via a backend API. Use when the user wants to add in-app feedback, bug reporting, or feature request functionality that flows through to GitHub Issues.
-argument-hint: [github-repo e.g. owner/repo]
 ---
 
 # Add Feedback Button to iOS App (with GitHub Issue Creation)
 
 Add an in-app feedback system that lets users submit feedback from the iOS app, stores it in the backend database, and automatically creates labeled GitHub issues.
 
-## Project Context (auto-detected)
+## Step 0: Understand the Project
 
-**GitHub remote:** !`git remote get-url origin 2>/dev/null | sed 's/.*github.com[:/]\(.*\)\.git/\1/' | sed 's/.*github.com[:/]\(.*\)/\1/'`
-**Override repo:** $ARGUMENTS (use this if provided, otherwise use the detected remote above)
+Before writing any code, run these commands to understand the project's structure and conventions:
 
-### Backend structure
-```
-!`find . -path '*/routers/*.py' -o -path '*/routes/*.py' -o -path '*/endpoints/*.py' 2>/dev/null | head -20`
-```
+```bash
+# Detect the GitHub repo (for the GitHub Issues API target)
+git remote get-url origin
 
-### Backend services
-```
-!`find . -path '*/services/*.py' -o -path '*/service/*.py' 2>/dev/null | head -20`
-```
+# Find backend routers/routes
+find . -path '*/routers/*.py' -o -path '*/routes/*.py' -o -path '*/endpoints/*.py' 2>/dev/null | head -20
 
-### Backend models / schemas
-```
-!`find . -name 'models.py' -o -name 'schemas.py' -o -name 'types.py' | grep -v node_modules | grep -v .venv | head -10`
-```
+# Find backend services
+find . -path '*/services/*.py' -o -path '*/service/*.py' 2>/dev/null | head -20
 
-### Backend database files
-```
-!`find . -name 'database.py' -o -name 'db.py' -o -name 'models.py' | grep -v node_modules | grep -v .venv | head -10`
-```
+# Find backend models/schemas
+find . -name 'models.py' -o -name 'schemas.py' -o -name 'types.py' 2>/dev/null | grep -v node_modules | grep -v .venv | head -10
 
-### Backend test structure
-```
-!`find . -path '*/tests/test_*.py' -o -path '*/test/*.py' 2>/dev/null | grep -v node_modules | grep -v .venv | head -20`
-```
+# Find database files
+find . -name 'database.py' -o -name 'db.py' 2>/dev/null | grep -v node_modules | grep -v .venv | head -10
 
-### iOS Views
-```
-!`find . -path '*/Views/*/*.swift' 2>/dev/null | head -30`
-```
+# Find backend tests
+find . -path '*/tests/test_*.py' -o -path '*/test/*.py' 2>/dev/null | grep -v node_modules | grep -v .venv | head -20
 
-### iOS Models
-```
-!`find . -path '*/Models/*.swift' 2>/dev/null | head -20`
+# Find iOS views, models, and network layer
+find . -path '*/Views/*/*.swift' 2>/dev/null | head -30
+find . -path '*/Models/*.swift' 2>/dev/null | head -20
+find . -path '*/Network/*.swift' -o -path '*/API/*.swift' -o -path '*/Services/*.swift' 2>/dev/null | head -20
+
+# Find the root/tab view (where the FAB will go)
+find . -name 'ContentView.swift' -o -name 'MainView.swift' -o -name 'TabView.swift' -o -name 'RootView.swift' 2>/dev/null | head -5
+
+# Find auth pattern
+find . -name 'auth.py' -o -name 'auth.swift' -o -name 'Auth*.swift' 2>/dev/null | grep -v node_modules | grep -v .venv | head -10
 ```
 
-### iOS Network layer
-```
-!`find . -path '*/Network/*.swift' -o -path '*/API/*.swift' -o -path '*/Services/*.swift' 2>/dev/null | head -20`
-```
-
-### iOS root/tab view (where the FAB goes)
-```
-!`find . -name 'ContentView.swift' -o -name 'MainView.swift' -o -name 'TabView.swift' -o -name 'RootView.swift' 2>/dev/null | head -5`
-```
-
-### Auth pattern (how this project handles authentication)
-```
-!`find . -name 'auth.py' -o -name 'auth.swift' -o -name 'Auth*.swift' | grep -v node_modules | grep -v .venv | head -10`
-```
-
-## Instructions
-
-Use the auto-detected project structure above to determine:
+Then **read the key files** from the results above to understand:
 - **Where to put new files** — match existing directory conventions (e.g., if routers are in `app/routers/`, add `feedback.py` there)
 - **How to write models** — match the existing model/schema style (Pydantic, SQLAlchemy, etc.)
 - **How to write the iOS network layer** — match the existing API client pattern
 - **How to register routes** — find the main app file and match how other routers are included
 - **How auth works** — use the same auth dependency/middleware pattern for the feedback endpoint
 
-Read the key files from the detected structure before writing any code. Match the project's existing patterns exactly.
+Match the project's existing patterns exactly. Do not write any code until you've read and understood the existing conventions.
 
 ## Architecture Overview
 
